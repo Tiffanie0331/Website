@@ -40,3 +40,109 @@ img {
 .navbar li a:hover {
   background-color: #555555;
 }
+
+{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+   font-family: sans-serif;
+  background-color: #f4f4f9;
+  color: #333;
+  overflow-x: hidden; /* Prevents horizontal scrollbar while items are off-screen */
+}
+
+.intro {
+  height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gallery {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px; /* Space between each image/description row */
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  
+  /* Scroll-driven animation settings */
+  animation-timeline: view();
+  animation-range: entry 10% cover 35%;
+  animation-fill-mode: both;
+}
+
+/* Flip image and text order on right-sliding cards for visual variety */
+.card.slide-right {
+  flex-direction: row-reverse;
+}
+
+.card img {
+  width: 50%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.description {
+  width: 50%;
+}
+
+.description h2 {
+  margin-bottom: 10px;
+}
+
+/* Animation assignments */
+.slide-left {
+  animation-name: floatFromLeft;
+}
+
+.slide-right {
+  animation-name: floatFromRight;
+}
+
+/* Keyframes for sliding in */
+@keyframes floatFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes floatFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 700px) {
+  .card, .card.slide-right {
+    flex-direction: column;
+  }
+  .card img, .description {
+    width: 100%;
+  }
+}
